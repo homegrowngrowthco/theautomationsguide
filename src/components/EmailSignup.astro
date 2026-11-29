@@ -7,6 +7,9 @@
 // sits. We can't restyle inside that cross-origin iframe, so to keep the section compact the copy
 // sits BESIDE the form on desktop (two columns) rather than stacked above it.
 const BEEHIIV_FORM_ID = 'd41efc59-7041-482b-8178-6d238e6c3cfa';
+// The free template offered as the reason to subscribe (audit R8, ops issue 63). Ian publishes it from
+// Notion; the same link goes in the Beehiiv welcome email text.
+const STACK_AUDIT_URL = 'https://dot-aerosteon-4bb.notion.site/RevOps-Stack-Audit-Template-373783ccc8458143ae74d6a01f03666f';
 ---
 
 <section class="email-signup">
@@ -14,11 +17,16 @@ const BEEHIIV_FORM_ID = 'd41efc59-7041-482b-8178-6d238e6c3cfa';
     <div class="email-signup-copy">
       <p class="email-signup-eyebrow">Free Newsletter</p>
       <h3 class="email-signup-heading">
-        Get new posts by email.
+        Get new posts by email, plus a free stack audit template.
       </h3>
       <p class="email-signup-sub">
         Migration guides, tool comparisons, and pricing breakdowns from real RevOps
         and GTM stacks, sent as they publish.
+      </p>
+      <p class="email-signup-sub email-signup-offer">
+        Start with the <a href={STACK_AUDIT_URL} target="_blank" rel="noopener noreferrer">RevOps
+        Stack Audit template</a>: one Notion page to list every tool you pay for, what it
+        costs, and whether to keep, consolidate, or cut it.
       </p>
       <p class="email-signup-note">No spam. Unsubscribe anytime.</p>
     </div>
@@ -80,6 +88,14 @@ const BEEHIIV_FORM_ID = 'd41efc59-7041-482b-8178-6d238e6c3cfa';
 </script>
 
 <style>
+  .email-signup-offer { margin-top: 0.75rem; }
+  .email-signup-offer a {
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .beehiiv-form-wrapper {
     margin: 0;
     /* Reserve the ~290px the beehiiv iframe occupies so the lazy injection
