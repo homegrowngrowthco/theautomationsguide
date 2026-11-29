@@ -49,7 +49,7 @@ These come from [audits/AUDIT-CONVERSION-2026-10-01.md](audits/AUDIT-CONVERSION-
      > Reply to this email with the tool decision you're stuck on. I read every reply.
      >
      > Ian
-   - **Lead magnet:** if the RevOps Stack Audit template is published later (TODO, audit R8), add one line offering it here.
+   - **Lead magnet (published 2026-11-05, ops #63):** add this line under "Three good places to start": "Free RevOps Stack Audit template, to list every tool you pay for and decide what to keep or cut: https://dot-aerosteon-4bb.notion.site/RevOps-Stack-Audit-Template-373783ccc8458143ae74d6a01f03666f". The site's `EmailSignup` already offers it.
 3. **Join the free recommendations network.**
    - **Where:** Grow > Recommendations. Free recommendations work on the Launch plan; Boosts (paid) do not.
    - **What to do:** recommend 2-3 RevOps or GTM newsletters you actually read, and accept incoming requests that fit.

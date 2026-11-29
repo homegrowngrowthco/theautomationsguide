@@ -135,6 +135,8 @@ For the Clay integration specifically, MoltSets plugs in as an HTTP enrichment c
 
 If you are running this in n8n instead, the pattern is a webhook trigger feeding into an HTTP Request node pointed at the MoltSets endpoint, then a conditional branch routing matched records to Smartlead or your sequencer and unmatched records to a Slack notification for review. The [Make.com lead generation workflows post](/blog/2026-10-11-makecom-lead-generation-workflows-5-builds-that-fill-your-pi/) covers the broader waterfall architecture if you want to see how these pieces connect.
 
+Before you add another data tool, the free [RevOps Stack Audit template](https://dot-aerosteon-4bb.notion.site/RevOps-Stack-Audit-Template-373783ccc8458143ae74d6a01f03666f) maps every tool you already pay for, so you can spot two tools doing the same enrichment job.
+
 <ChooseIf title="Which enrichment tool fits your stack?" tools={[
   {
     name: "MoltSets",

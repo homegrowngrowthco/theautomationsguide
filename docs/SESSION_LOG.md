@@ -8,7 +8,13 @@ Entries below Session 65 use the older long-form format and include the pre-clea
 
 ---
 
-Last updated 2026-11-26 (Session 124).
+Last updated 2026-11-29 (op #1790).
+
+## Op #1790 (2026-11-29): RevOps Stack Audit offer wired in (audit R8, ops #63)
+
+- **Shipped:** `EmailSignup` now offers the free RevOps Stack Audit Notion template as the reason to subscribe (heading plus one linked line); one mid-post ask in the most-read post, the MoltSets review (28% of search clicks in the 11/15 growth audit), after the n8n paragraph. The template link opened publicly on 11/29 with the Duplicate button shown.
+- **Beehiiv:** the MCP tools reach only the double opt-in email (off) and automations (none); the preset Welcome Email is not exposed, so the welcome-email line is Ian's click (exact text on ops #63). NEWSLETTER.md step 2 holds the draft copy.
+- **Revert:** revert this PR's squash commit.
 
 ## Session 124 (2026-11-26): weekly unattended cloud routine run, read-only checks (Sonnet 5.5, no op number)
 
