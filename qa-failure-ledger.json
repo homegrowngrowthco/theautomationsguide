@@ -1,23 +1,5 @@
 [
   {
-    "date": "2026-10-29T12:04:20.020Z",
-    "pr": 421,
-    "sha": "8f9be720a83962fdba3cb17f84bad43cdd6cf8ce",
-    "signature": "lint-content"
-  },
-  {
-    "date": "2026-10-30T12:03:53.201Z",
-    "pr": 424,
-    "sha": "3f33a0659cdcfdd334e6db8d3855cfc737a50219",
-    "signature": "other"
-  },
-  {
-    "date": "2026-10-30T20:03:49.786Z",
-    "pr": 425,
-    "sha": "436a6a14c7b4faec984cf2cf4f7c84870bcebb01",
-    "signature": "other"
-  },
-  {
     "date": "2026-11-01T21:03:19.645Z",
     "pr": 426,
     "sha": "abe356dad9df5b36786a9e2d1f09940668000d5e",
@@ -54,5 +36,12 @@
     "sha": "47ae2d028cd5f6066caaa8484603d9756432e4a3",
     "signature": "lint-content",
     "run_id": "46003698755"
+  },
+  {
+    "date": "2026-12-01T13:06:02.284Z",
+    "pr": 501,
+    "sha": "e72acb886d39f6c9e06596353eaaba41f29c9ac6",
+    "signature": "playwright-install",
+    "run_id": "46652285564"
   }
 ]
