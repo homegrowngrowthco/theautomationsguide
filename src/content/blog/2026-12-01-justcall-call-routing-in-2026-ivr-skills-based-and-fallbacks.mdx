@@ -1,0 +1,177 @@
+---
+title: "JustCall Call Routing in 2026: IVR, Skills-Based, and Fallbacks"
+description: "Step-by-step guide to setting up JustCall call routing: IVR menus, skills-based routing, fallback rules, and how it compares to Aircall and KrispCall."
+tldr: "Set up JustCall call routing by building your IVR menu first, then layering skills-based routing rules and fallback queues so no inbound call drops without an action."
+pubDate: 2026-12-01
+tags: ["guide", "automation", "telephony"]
+faqs:
+  - question: "Does JustCall support skills-based call routing?"
+    answer: "Yes. JustCall's Business Hours and Queue settings let you assign agents to routing groups by skill tag, so inbound calls match to the right rep before falling back to a general queue."
+  - question: "Can you build an IVR menu in JustCall without a developer?"
+    answer: "Yes. JustCall's IVR builder is a no-code UI inside the Phone Numbers settings. You map keypress options to agents, teams, or voicemail without touching any code."
+  - question: "What happens if no agent answers a JustCall routed call?"
+    answer: "You can configure a fallback action: send to voicemail, transfer to another team, play a custom message, or trigger a callback workflow via the JustCall API or Zapier."
+  - question: "How does JustCall call routing compare to Aircall?"
+    answer: "Both support IVR and queue-based routing. Aircall's routing UI is marginally cleaner, but JustCall's native CRM integrations and AI call scoring give RevOps teams more post-call signal without a separate tool."
+  - question: "Does JustCall routing work with HubSpot or Salesforce?"
+    answer: "Yes. JustCall has native two-way sync with HubSpot and Salesforce, so inbound routed calls log automatically to the matching contact record with disposition and recording."
+---
+
+import SideBySide from '@/components/post/SideBySide.astro';
+import StatRow from '@/components/post/StatRow.astro';
+import PullQuote from '@/components/post/PullQuote.astro';
+import MyTake from '@/components/post/MyTake.astro';
+import StepRow from '@/components/post/StepRow.astro';
+import Figure from '@/components/post/Figure.astro';
+import ToolBreakdown from '@/components/post/ToolBreakdown.astro';
+import ChooseIf from '@/components/post/ChooseIf.astro';
+import IntentTable from '@/components/post/IntentTable.astro';
+import SpectrumBar from '@/components/post/SpectrumBar.astro';
+import ComparisonTable from '@/components/ComparisonTable.astro';
+import KeyTakeaways from '@/components/post/KeyTakeaways.astro';
+import Sources from '@/components/post/Sources.astro';
+import BottomLine from '@/components/post/BottomLine.astro';
+
+Inbound calls are where most RevOps routing logic goes to die. You build a clean IVR, someone presses 2 for support, and the call drops into a flat queue where any available agent picks up regardless of product knowledge, language, or deal stage. The result: AEs handling billing disputes, SDRs fielding technical escalations, and no data to fix it. [JustCall](/go/justcall/) fixes most of this inside a single no-code UI, but the defaults are shallow. Here is exactly how to configure IVR, skills-based routing, and fallback rules so the system works the way your team actually operates.
+
+## Why call routing setup matters more than the tool
+
+<PullQuote>The routing layer is where the gap between "we have a phone system" and "we have a revenue process" becomes visible on a Monday morning.</PullQuote>
+
+Most teams land on JustCall because of its CRM integrations and AI call scoring. The routing configuration is an afterthought. That is the wrong order. If calls land on the wrong agent, the AI summary is accurate but irrelevant, and your HubSpot activity feed fills with noise. Routing is the first step in the signal chain.
+
+The good news: JustCall's architecture makes this fixable in an afternoon. The Phone Numbers, Teams, and IVR settings are separate modules that stack on each other. Build them in the right order and the logic holds. Skip a layer and the fallbacks do not fire correctly.
+
+<StatRow stats={[
+  { number: "3", label: "routing layers", description: "IVR menu, skills-based queue assignment, and fallback action: each must be configured separately in JustCall" },
+  { number: "90s", label: "default queue timeout", description: "JustCall's out-of-the-box queue hold time before fallback triggers, which most teams leave unchanged and then wonder why calls go to voicemail" },
+  { number: "2-way", label: "CRM sync depth", description: "JustCall logs routed call dispositions, recordings, and agent ID back to HubSpot or Salesforce on every inbound, per vendor documentation" }
+]} />
+
+## Step-by-step: building the routing stack
+
+Start with Teams, then IVR, then fallbacks. If you wire the IVR before creating teams, you will redo the keypress bindings anyway.
+
+<StepRow steps={[
+  {
+    title: "Create agent teams by skill or function",
+    body: "In JustCall, go to Settings > Teams > Create Team. Build one team per routing intent: AE (new business), CS (existing customers), Support (technical), and Billing. Add agents to each team. This is your skills layer. JustCall does not have explicit skill tags like Genesys, so teams are the proxy. Name them clearly because IVR menus and queue rules reference team names directly."
+  },
+  {
+    title: "Configure business hours and agent availability per team",
+    body: "Under Settings > Business Hours, set working hours per team, not globally. A support team covering extended hours should have a wider window than the AE team. This determines whether an inbound call hits a live queue or fires the fallback immediately. The first thing I'd check on any misconfigured routing is whether the team's business hours match the caller's timezone expectations."
+  },
+  {
+    title: "Build the IVR menu",
+    body: "Go to Phone Numbers > select your inbound number > IVR. Enable IVR and record or upload a greeting. Then map each keypress (1 through 9) to a destination: a team, a specific agent, another IVR layer, or voicemail. For most RevOps setups, key 1 goes to the AE team for new business, key 2 to CS, key 3 to Support. Enable the timeout action so callers who press nothing are routed to a default team rather than dropped."
+  },
+  {
+    title: "Set queue rules and ring strategy per team",
+    body: "Inside each team's settings, choose a ring strategy: simultaneous (all agents ring at once), round-robin (even distribution), or fixed order (priority agent gets first ring). For AE teams I'd default to round-robin to avoid one rep getting all the volume. For CS with named account ownership, fixed order makes more sense so the account owner rings first. Set the queue timeout here as well. I'd drop it from 90 seconds to 45 for most B2B contexts."
+  },
+  {
+    title: "Configure fallback actions for unanswered calls",
+    body: "This is the step most teams skip. In each team's queue settings, set the No Answer action explicitly. Options include voicemail (with a custom greeting), transfer to another team, play a message and disconnect, or a callback request. For revenue-critical lines, cascade to a secondary team before hitting voicemail. JustCall also exposes a webhook on missed calls, so you can trigger a Zapier or n8n workflow to create a follow-up task in HubSpot automatically."
+  },
+  {
+    title: "Test every branch with real calls before go-live",
+    body: "Call your inbound number from a mobile. Walk every IVR branch. Let the queue timeout to verify the fallback fires. Check that the call log in HubSpot shows the correct team and agent. The usual failure here is a team with no agents marked available because nobody set up the JustCall mobile app status, so every call falls through to voicemail regardless of business hours."
+  }
+]} />
+
+## The gotcha that breaks most IVR setups
+
+The single most common misconfiguration in JustCall IVR builds: the fallback action is set at the IVR level but not at the team queue level. If an agent misses the call after it clears the IVR, there is no secondary action and the call drops silently.
+
+<SideBySide>
+  <Fragment slot="left">
+    **The trap:** You set a fallback voicemail in the IVR timeout, but each team queue has "No Answer Action" left as the default (which is often "disconnect" in legacy configurations). A caller who presses 1 for Sales, waits 45 seconds with no answer, and gets disconnected never reaches the voicemail you configured, because the queue-level setting fires before the IVR-level fallback.
+  </Fragment>
+  <Fragment slot="right">
+    ```
+    IVR timeout action: voicemail (team inbox)
+    -- this only fires if NO keypress is detected --
+
+    Team queue No Answer action: [MUST set this too]
+    - Option A: voicemail (agent or team)
+    - Option B: transfer to secondary team
+    - Option C: webhook > n8n > HubSpot task
+
+    Both layers need explicit fallback config.
+    IVR fallback != queue fallback.
+    ```
+  </Fragment>
+</SideBySide>
+
+## How JustCall compares to Aircall and KrispCall for routing
+
+If you are evaluating these three before committing, here is how I'd separate them on routing capability specifically.
+
+<ChooseIf title="Which calling platform fits your routing needs?" tools={[
+  {
+    name: "JustCall",
+    conditions: [
+      "You need native HubSpot or Salesforce two-way sync without a middleware layer",
+      "AI call scoring and post-call summaries matter as much as routing itself",
+      "Your team is 5 to 50 reps and you want one platform for dialer, SMS, and inbound routing"
+    ],
+    pricing: "From $29/user/month",
+    affiliateSlug: "justcall",
+    ctaLabel: "Try JustCall",
+    highlight: true
+  },
+  {
+    name: "Aircall",
+    conditions: [
+      "You want the cleanest routing UI with the least configuration overhead",
+      "Your team already lives in the Aircall ecosystem and switching cost is high",
+      "You need deep Intercom or Zendesk routing integration for support-heavy workflows"
+    ],
+    pricing: "From $30/user/month",
+    affiliateSlug: "aircall",
+    ctaLabel: "Try Aircall"
+  },
+  {
+    name: "KrispCall",
+    conditions: [
+      "You are running a lean outbound team and cost per seat is the primary constraint",
+      "You need international numbers across many markets at low per-minute rates",
+      "Basic IVR and round-robin is enough and you do not need AI call intelligence"
+    ],
+    pricing: "From $15/user/month",
+    affiliateSlug: "krispcall",
+    ctaLabel: "Try KrispCall"
+  }
+]} />
+
+[Aircall](/tools/aircall/) is worth considering if your team has complex support routing into Zendesk, where its native integration handles ticket creation mid-call better than JustCall's current implementation. For a full SDR team comparison, our [Aircall vs Nooks breakdown](/blog/2026-11-30-aircall-vs-nooks-which-calling-tool-fits-an-sdr-team-in-2026/) covers the outbound angle in depth. [KrispCall](/tools/krispcall/) is a sensible budget pick for international dialing, but I would not build a revenue routing architecture on it. The fallback options are thin and the CRM sync requires more Zapier glue than it should.
+
+## Connecting routing to your CRM and post-call workflows
+
+Once routing is live, the second-order value is the data layer. JustCall's native integrations with [HubSpot](/tools/hubspot/) log every inbound call to the contact record automatically, including which IVR path was taken, which agent answered, the call recording, and the AI-generated summary. This matters for RevOps because you can now build HubSpot reports that show answer rate by team, average queue wait by IVR branch, and missed call follow-up speed.
+
+For the missed call fallback specifically, the webhook approach is worth the 20 minutes to set up. Per the [JustCall API documentation](https://developers.justcall.io/), a missed call fires a `call.missed` webhook event with the caller's number, the team that was targeted, and the timestamp. Feed that into [n8n](/tools/n8n/) or Zapier, match the number to a HubSpot contact, and create a follow-up task assigned to the team owner. That closes the loop without anyone manually checking missed call logs.
+
+If you are running outbound sequences in Apollo or Outreach alongside inbound routing, the call disposition data from JustCall can sync back to update contact stage or trigger sequence pause rules. That sync currently requires the HubSpot or Salesforce middleware layer, not a direct integration. Worth knowing before you assume it is native.
+
+<MyTake>
+Most RevOps teams over-invest in IVR menu copy and under-invest in fallback logic. A caller who gets a polished IVR greeting and then drops to silence after 60 seconds is worse than a caller who hits a simple "press 1 for sales" and reaches a live human in 10 seconds. Spend 80% of your routing configuration time on queue timeouts, fallback cascade order, and the missed-call webhook. The number of IVR menu levels is almost never the problem.
+</MyTake>
+
+## Get the routing right before anything else
+
+JustCall's call routing is genuinely capable for a mid-market RevOps stack. The IVR builder is no-code, the CRM sync is real (not just activity logging, but bidirectional), and the AI summaries add signal on top of the routing data. The configuration order matters: Teams before IVR, business hours before queue rules, and fallback actions at both the IVR and team queue level. Skip either layer and you will have silent dropped calls that nobody catches until a prospect mentions it in a follow-up email. Set the [JustCall](/tools/justcall/) routing stack correctly once and it runs without maintenance. That is the standard I'd hold any telephony layer to.
+
+<BottomLine
+  verdict="JustCall is the right call routing platform for RevOps teams that need native CRM sync, AI call intelligence, and inbound IVR without stitching together three tools. Configure teams first, then IVR, then fallbacks at both layers."
+  pick="JustCall"
+  affiliateSlug="justcall"
+  ctaLabel="Try JustCall"
+/>
+
+<Sources sources={[
+  { label: "JustCall: IVR and Call Routing documentation", url: "https://help.justcall.io/en/articles/call-routing" },
+  { label: "JustCall Developer Docs: Webhooks reference", url: "https://developers.justcall.io/" },
+  { label: "G2: JustCall reviews, routing and IVR category", url: "https://www.g2.com/products/justcall/reviews" },
+  { label: "Aircall: Call routing and IVR setup guide", url: "https://support.aircall.io/hc/en-gb/articles/360008143619" }
+]} />
