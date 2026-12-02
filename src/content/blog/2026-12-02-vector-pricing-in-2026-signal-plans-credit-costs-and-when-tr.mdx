@@ -1,0 +1,175 @@
+---
+title: "Vector Pricing in 2026: Signal Plans, Credit Costs, and When Trigify Is Cheaper"
+description: "Vector's visitor ID plans explained: what each tier actually buys you, the credit math, and when Trigify undercuts it on signal volume."
+tldr: "Vector starts at roughly $299/month for visitor identification, but Trigify becomes cheaper once you need high-volume LinkedIn intent signals layered on top of web ID."
+pubDate: 2026-12-02
+tags: ["tools", "automation", "intent-signals"]
+faqs:
+  - question: "How much does Vector cost per month?"
+    answer: "Vector's entry plan starts around $299/month and scales by identified visitor volume. Credits are consumed per resolved identity, not per raw page view."
+  - question: "Does Vector offer a free trial?"
+    answer: "Vector offers a limited free tier for site identification, but meaningful signal volume requires a paid plan. Check their pricing page for the current trial terms."
+  - question: "When is Trigify cheaper than Vector?"
+    answer: "Trigify tends to be cheaper when your primary use case is LinkedIn intent signals rather than anonymous web visitor deanonymization. At high signal volumes, Trigify's flat credit bundles undercut Vector's per-identity pricing."
+  - question: "What is Vector used for in RevOps?"
+    answer: "Vector identifies anonymous website visitors, matches them to company and contact records, and surfaces buying signals that SDRs can action in their outbound sequences."
+  - question: "Can you use Vector and Trigify together?"
+    answer: "Yes. Some teams run Vector for web ID and Trigify for LinkedIn intent in parallel, then merge signals in a CRM or Clay enrichment workflow to prioritize outbound."
+---
+
+import SideBySide from '@/components/post/SideBySide.astro';
+import StatRow from '@/components/post/StatRow.astro';
+import PullQuote from '@/components/post/PullQuote.astro';
+import MyTake from '@/components/post/MyTake.astro';
+import StepRow from '@/components/post/StepRow.astro';
+import Figure from '@/components/post/Figure.astro';
+import ToolBreakdown from '@/components/post/ToolBreakdown.astro';
+import ChooseIf from '@/components/post/ChooseIf.astro';
+import IntentTable from '@/components/post/IntentTable.astro';
+import SpectrumBar from '@/components/post/SpectrumBar.astro';
+import ComparisonTable from '@/components/ComparisonTable.astro';
+import KeyTakeaways from '@/components/post/KeyTakeaways.astro';
+import Sources from '@/components/post/Sources.astro';
+import BottomLine from '@/components/post/BottomLine.astro';
+
+Visitor identification pricing is genuinely difficult to compare because every vendor measures value differently. Some charge by resolved identity, some by monthly unique visitors, some bundle everything into a broader signal credit pool. [Vector](/go/vector/) is one of the first tools in the space to position itself as a pure signal layer rather than just a deanonymization script, which makes its pricing structure meaningfully different from [RB2B](/go/rb2b/) or [Warmly](/go/warmly/). The question most RevOps practitioners ask is whether Vector's pricing holds up once you factor in what you actually need, or whether [Trigify](/go/trigify/) sneaks past it on cost per useful signal.
+
+<KeyTakeaways items={[
+  "Vector's paid plans start around $299/month and are gated by identified visitor volume, not raw traffic.",
+  "Credit burn rate is the hidden variable: high-traffic sites with low ICP density will exhaust credits fast and get poor ROI.",
+  "Trigify's LinkedIn intent signals are priced on a separate credit model that often undercuts Vector for teams whose top-of-funnel is LinkedIn-heavy.",
+  "The cheapest realistic Vector config for a 10-rep SDR team is roughly $299 to $499/month once you add CRM push and Slack alerting.",
+  "Running both tools in parallel is viable but requires a Clay or n8n merge layer to avoid duplicate outreach."
+]} />
+
+<StatRow stats={[
+  { number: "$299", label: "Vector entry price", description: "Approximate starting monthly cost for Vector's first paid tier, covering a capped volume of identified visitors per month." },
+  { number: "~60-70%", label: "Typical web ID match rate", description: "Per vendor documentation and G2 reviewer commentary, B2B visitor ID tools generally resolve 60 to 70 percent of company-level traffic, with individual-level ID lower." },
+  { number: "$0.10-$0.30", label: "Effective cost per signal", description: "Rough per-signal cost range across Vector and Trigify plans at mid-tier volume, before filtering for ICP fit." }
+]} />
+
+## What Vector's plans actually include
+
+Vector positions itself as a first-mover in the signal-layer category, sitting above traditional IP-to-company tools like [Leadfeeder](/go/leadfeeder/) or [Lead Forensics](/go/lead-forensics/). The core product deanonymizes site visitors at the individual level where possible (using identity graph matching), then enriches those records with firmographic and behavioral context before pushing them to your CRM or sequencing tool.
+
+The plan structure as of mid-2026 works roughly like this: a free or trial tier lets you see company-level identification with no CRM sync, an entry paid tier (around $299/month) unlocks individual-level ID with basic integrations, and upper tiers add higher identity volume caps, priority support, and API access for custom workflows. The [Vector pricing page](https://www.vector.co/pricing) does not publish a hard credit table publicly, which is itself a signal that this is a sales-led motion at scale. Most teams buying Vector are negotiating on volume.
+
+The critical thing to understand is that Vector bills on resolved identities, not on page views. If your site gets 50,000 monthly visits but only 8,000 resolve to known companies and 1,500 to known individuals, you are paying against the 1,500 number. That is actually favorable for low-traffic, high-ICP-density sites. It is punishing for broad-traffic content plays.
+
+<SideBySide>
+  <Fragment slot="left">
+    **The trap teams fall into:** Buying Vector on the entry tier, running it against a blog or resource center with mixed traffic, and blowing through the identity cap on irrelevant visitors (competitors, job seekers, students) before any real ICP companies show up. The fix is to scope the script to your pricing page, demo request flow, and product pages only before you go live.
+  </Fragment>
+  <Fragment slot="right">
+    ```
+    Pages to scope Vector tracking to (ICP-only):
+    - /pricing
+    - /demo
+    - /product/*
+    - /integrations
+    - /customers
+    - /docs (if product-led)
+
+    Pages to exclude:
+    - /blog/*
+    - /careers
+    - /about
+    - /legal/*
+    ```
+  </Fragment>
+</SideBySide>
+
+## The true cost for a real SDR team
+
+Here is the actual math for a 10-rep SDR team at a mid-market SaaS company.
+
+Say you get 15,000 unique B2B visitors per month to scoped pages. At a 65% company match rate (consistent with [G2 category benchmarks](https://www.g2.com/categories/visitor-identification)), that is roughly 9,750 company-level identifications. At a 15% individual-level match, which is generous for cold traffic, you get around 1,460 named individuals per month. At Vector's entry tier ($299/month), that volume likely fits, but you are close to the cap.
+
+Add a CRM push to Salesforce or HubSpot: included at mid-tier, but entry-tier teams often hit integration limits and need to upgrade. Add Slack alerting so AEs see real-time intent: also a mid-tier feature in most configurations. Realistically, a 10-rep team lands on the $399 to $499/month band once they need live alerts and bidirectional CRM sync. The headline $299 figure is not what most teams actually pay.
+
+Over 12 months, that is $4,800 to $5,988 per year before any overage. At 1,460 identified individuals per month, the effective cost per signal runs roughly $0.28 to $0.34. Whether that is expensive depends entirely on close rate against those signals. If your AEs convert 3% of Vector signals to pipeline and your ACV is $24,000, one closed deal from Vector per month justifies the annual spend in a single transaction.
+
+My read is that Vector's ROI story is convincing for teams with tight ICP and a clear "pricing page visit" follow-up motion. For everyone else, the math gets murkier fast.
+
+## Which tier for which team
+
+<ChooseIf title="Vector vs. Trigify: which fits your motion" tools={[
+  {
+    name: "Vector (entry tier)",
+    conditions: [
+      "Your primary buying signal is anonymous web traffic from ICP companies",
+      "You have fewer than 20,000 scoped monthly B2B visitors",
+      "You want individual-level ID pushed directly to HubSpot or Salesforce without custom plumbing"
+    ],
+    pricing: "From ~$299/month",
+    affiliateSlug: "vector",
+    ctaLabel: "See Vector pricing",
+    highlight: false
+  },
+  {
+    name: "Vector (mid or growth tier)",
+    conditions: [
+      "You need live Slack alerts for AE or SDR desk-side action",
+      "You want API access to route signals into a Clay or n8n enrichment flow",
+      "Your site gets 20,000 to 60,000 scoped monthly visitors and company match volume is high"
+    ],
+    pricing: "Approx $399 to $799/month (negotiated)",
+    affiliateSlug: "vector",
+    ctaLabel: "Talk to Vector sales",
+    highlight: true
+  },
+  {
+    name: "Trigify",
+    conditions: [
+      "LinkedIn activity and job change signals matter more to you than web ID",
+      "You are running high-volume outbound and need cheap signal credits at scale",
+      "You already have a web ID tool and need a second signal layer without paying for a full platform"
+    ],
+    pricing: "From ~$99/month, credit bundles available",
+    affiliateSlug: "trigify",
+    ctaLabel: "See Trigify pricing",
+    highlight: false
+  }
+]} />
+
+## When Trigify undercuts Vector
+
+[Trigify](/tools/trigify/) is not a direct substitute for Vector. They solve adjacent problems. Vector identifies who visited your site. Trigify surfaces who is showing LinkedIn intent signals: profile views on company pages, job change triggers, funding announcements, hiring spikes. The comparison only gets meaningful when a team is trying to decide where to allocate a fixed signal-layer budget of, say, $500/month.
+
+At that budget, Vector gives you one mid-tier plan with web ID and CRM sync. Trigify at the same spend gives you a significantly higher volume of LinkedIn intent signals, which per [Trigify's plan documentation](https://www.trigify.io/pricing) can include thousands of monitored signal events per month depending on the tier. If your SDR motion is primarily outbound triggered by LinkedIn activity rather than inbound from site visits, Trigify's signal volume per dollar is materially better.
+
+The calculus flips the moment your AEs do any form of "who visited our pricing page" follow-up. That use case is pure Vector territory. Trigify has no answer for it. I'd argue the smarter play for most teams is to pick the signal type that maps to their dominant outbound trigger, not to split budget across both tools until one clearly outperforms.
+
+Don't bother trying to hedge with half-budgets on each. Pick a lane, run it for 90 days, and compare pipeline influenced.
+
+For more on how [Trigify](/tools/trigify/) stacks against Warmly on the signal layer specifically, see the [Warmly vs Trigify breakdown](/blog/2026-11-29-warmly-vs-trigify-which-intent-signal-tool-wins-in-2026/), which covers the overlap in more depth.
+
+## Stacking Vector with Clay or n8n
+
+If you are buying Vector at mid-tier for the API, the highest-leverage thing you can do is pipe identified visitors into a [Clay](/go/clay/) enrichment table, waterfall-enrich for mobile and email, score against ICP fit, and push only the top 10% into your Smartlead or Outreach sequences. That workflow turns Vector from a notification tool into a programmatic signal-to-sequence engine. The difference in output quality is significant.
+
+The rough build: Vector webhook fires on new identification, [n8n](/go/n8n/) or Zapier catches the payload, routes to Clay for enrichment, scores ICP fit using a formula column, and writes the qualified record to a Smartlead campaign. The whole flow can run without touching a human until the email lands. For more on building enrichment waterfalls, the [Clay enrichment setup](/tools/clay/) hub covers the column logic in detail.
+
+This kind of orchestration is also where the $299 entry tier starts to feel limiting. API access and webhook volume caps can throttle the pipeline at scale. That is usually the real forcing function to upgrade, not raw identity volume. Worth planning for before you sign an annual contract on the entry tier.
+
+<MyTake>
+Vector's opaque pricing is a deliberate sales tactic, not an oversight. Any team doing more than 30,000 scoped monthly visitors should negotiate hard on annual terms before accepting the listed price. The per-identity math at that volume leaves significant room, and Vector's sales team knows it. If you go in without a competing quote from RB2B or Warmly, you are leaving money on the table.
+</MyTake>
+
+## The bottom line on Vector's pricing
+
+Vector is priced reasonably for teams whose primary buying signal is web visit intent, particularly at the individual-ID level. The entry tier at $299/month is realistic for sub-20,000-visitor sites scoped correctly. The gotcha is credit burn on untargeted pages and integration costs that push real teams toward the $399 to $499/month band. Trigify undercuts it only when LinkedIn signals are your dominant outbound trigger, not web behavior. And if you are comparing this category more broadly, the [RB2B alternatives comparison](/blog/2026-07-09-rb2b-alternatives-rb2b-vs-warmly-vs-vector-vs-factors/) gives the full competitive context across all four tools.
+
+<BottomLine
+  verdict="Vector is the right call when individual-level web visitor ID is your top signal priority. Trigify wins on LinkedIn intent volume per dollar at the same budget."
+  pick="Vector"
+  affiliateSlug="vector"
+  ctaLabel="See Vector pricing"
+/>
+
+<Sources sources={[
+  { label: "Vector: official pricing and plan overview", url: "https://www.vector.co/pricing" },
+  { label: "Trigify: signal plan documentation", url: "https://www.trigify.io/pricing" },
+  { label: "G2: visitor identification software reviews", url: "https://www.g2.com/categories/visitor-identification" },
+  { label: "Clay: enrichment waterfall documentation", url: "https://docs.clay.com" }
+]} />
