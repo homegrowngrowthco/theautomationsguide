@@ -8,7 +8,16 @@ Entries below Session 65 use the older long-form format and include the pre-clea
 
 ---
 
-Last updated 2026-12-03 (Session 125, no op number).
+Last updated 2026-12-03 (op #1831, site frozen).
+
+## Op #1831 (2026-12-03): site frozen (Ian's ruling on whether to keep TAG going)
+
+- **Why:** 265 posts; 28-day search clicks outside MoltSets flat at 39, 52, 43 while posts doubled (audit 11/15); 5 or 6 human affiliate clicks since 10/02 (S125); no commission recorded; 0 real newsletter subscribers. Ian picked "Freeze" over fold into HGC, keep going narrowed, or scrap.
+- **Switched off (all verified on a fresh read):** n8n `Blog Post Engine — TAG (v3)` sjZADhZGIuz9tZHK and `Daily Briefing — TAG` HbCayxHdzdYdfvfP inactive; routines `trig_01KVAmk2g9KEerLehzufnag6` (top-up) and `trig_01Pg3Ga6j4BJG19MKhCBJ7zc` (weekly check) `enabled:false`; Actions `topic-backlog.yml`, `auto-merge-content.yml`, `n8n-watchdog.yml` disabled_manually.
+- **Left on:** n8n Error Trigger, Notion Publish Status (event-driven), PostHog Liveness Monitor; Actions qa, PR gates, tool-reply (event-driven) and `seo-freshness` (weekly sitemap check, alerts only on a problem). Notion queue left as is (9 Queued, nothing reads it).
+- **Closed:** content PR #495 (unmerged), ops #315 (its update-branch answer is moot under the freeze), ops #133 (the six applications and the MoltSets key are not needed).
+- **TODO lines dropped at the freeze (re-pick at the 90-day read if restarting):** PR #495; bets 1, 2a, 2b, 3 (audit 11/15 sections 4, 9, 10); routine edit; pricing index rebuild; engine link-guard read; pending affiliate approvals; Bookyourdata blurb; `loadAffiliateStatus` quoted keys; small corrections PR; two live posts titled "folk CRM Pricing in 2026" (#482, #484).
+- **Revert (restart):** n8n activate both workflow ids; `gh workflow enable topic-backlog.yml auto-merge-content.yml n8n-watchdog.yml -R homegrowngrowthco/theautomationsguide` (one name per call); RemoteTrigger update `enabled:true` on both routines; `git revert` this PR's squash commit.
 
 ## Session 125 (2026-12-03): weekly unattended cloud routine run, read-only checks (Sonnet 5.5, no op number)
 

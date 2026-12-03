@@ -2,6 +2,8 @@
 
 RevOps/GTM automation blog at **theautomationsguide.com**. Affiliate-monetized (every tool links via `/go/<slug>`), with a fully automated daily content engine. Author identity: Ian (byline "Ian Chamberland" on site).
 
+> **FROZEN since 2026-12-03 (Ian, op #1831).** Nothing publishes: the n8n engine and Daily Briefing are inactive, the top-up and weekly-check routines are disabled, and the Actions `topic-backlog`, `auto-merge-content` and `n8n-watchdog` are disabled. The site and domain stay live as a static site. Do no new TAG work unless Ian asks; the 90-day read is on the ops due list (`tag-freeze-90-day-read-0303`, 2027-03-03), and its body holds the restart commands.
+
 - **Repo:** `github.com/homegrowngrowthco/theautomationsguide`, branch `master` (not main). Public repo.
 - **Deploy:** Netlify auto-deploys every push to master (~90s). Rollback guide: [DEPLOYMENT.md](DEPLOYMENT.md).
 - **History:** full session-by-session log in [docs/SESSION_LOG.md](docs/SESSION_LOG.md). Open tasks ONLY in [TODO.md](TODO.md).
@@ -76,7 +78,9 @@ Narrative goes to the session log (`docs/SESSION_LOG.md`), never here. (Tier rul
 20. **A new post carries 2 to 3 supporting visuals** (real screenshots, charts, `StatRow`s; Ian, 2026-06-03), not a wall of text, and a visual that only fills space does not count. The engine prompt's VISUALS section (set by `n8n/update-engine-decision-tree.mjs`) covers engine posts; no lint counts visuals, so check a hand-written or edited post by hand.
 21. **A tool screenshot shows the real product UI, from the vendor's own domain** (Ian, 2026-06-03): never the marketing homepage hero and never a third-party blog. For n8n, a workflow on the canvas or a node settings screen; for a CRM, a pipeline or record view. Each still links to `/go/<slug>`. Sources: run open-source tools locally (`npx n8n`, importing one of `n8n/*.json`); for SaaS, the vendor's help center embeds real UI shots in static HTML (HubSpot KB on `*.hubspotusercontent-*.net/hubfs/`, Apollo KB on `storage.googleapis.com/apollo-public-assets/kb_images/`, Pipedrive on `kb-cms.pipedriveassets.com`). Marketing pages lazy-load the UI client-side, and the Gong and Smartlead help images are dead ends. Steps: find the article (WebSearch limited to the help domain), fetch its HTML, keep `src=` image URLs that are not logos, icons or avatars, Read each image to confirm it is product UI, crop with `sharp`, save to `public/screenshots/<tool>.png` and embed it in a `<Figure>` linked to `/go/<slug>` with `loading="lazy"`. On a 403 or a block page, stop and ask Ian; never retry another way (rules audit, ops issue 280 item D).
 
-## Current strategic state (2026-11-15)
+## Current strategic state (2026-12-03)
+
+**FROZEN (op #1831, Ian's ruling 2026-12-03).** Nothing publishes and no session works TAG unless Ian asks; the switched-off list and the restart commands are in the op #1831 entry of [docs/SESSION_LOG.md](docs/SESSION_LOG.md). The 90-day read on 2027-03-03 (ops due list) decides restart, stay frozen, fold into HGC or retire. The paragraphs below are the state at the freeze.
 
 **Growth audit 11/15 (Session 122, [audits/AUDIT-GROWTH-2026-11-15.md](audits/AUDIT-GROWTH-2026-11-15.md)):** one tool carries the site. The MoltSets pages took 44 of 137 clicks in 28 days; everything else has been flat at about 40 to 50 while 134 posts were added. Ian's rulings that day: the engine publishes once a day; the builder reads US searches only, ignores question prompts, keys duplicates on the anchor tool and no longer proposes migration guides or "best of" roundups; and the next work is, in order, new-tool intake, MoltSets plus 12 page refreshes, and an enrichment benchmark. The known-tool pool is spent, so new supply comes from tools the site does not cover yet.
 
