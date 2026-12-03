@@ -8,7 +8,24 @@ Entries below Session 65 use the older long-form format and include the pre-clea
 
 ---
 
-Last updated 2026-12-03 (op #1831, site frozen).
+Last updated 2026-12-03 (op #1833, freeze cleanup).
+
+## Op #1833 (2026-12-03): freeze cleanup, everything a frozen site does not need turned off
+
+- **Why:** after the op #1831 freeze, an inventory of every TAG job, secret and outside service (read live 12/03) found four things still running or able to fire with no use while frozen. Ian approved each in chat; each was re-read after the change.
+- **Turned off, with revert:**
+  1. n8n Notion Publish Status (TAG) `LKKVtHqiD6cyxBWc` inactive. Revert: activate it (n8n toggle or MCP activateWorkflow).
+  2. Repo webhook 622190485 (pull_request to n8n `/webhook/tag-pr-merged`) inactive; it fired on every PR event. Revert: `gh api -X PATCH repos/homegrowngrowthco/theautomationsguide/hooks/622190485 -F active=true`
+  3. n8n Monday Scoreboard `dxOpkHKeWnilrRmv` inactive; its only live metric was the TAG affiliate click count, posted to Slack weekly. Revert: activate it.
+  4. Action `handle-tool-reply.yml` (Register tool from PR comment reply) disabled. Revert: `gh workflow enable handle-tool-reply.yml -R homegrowngrowthco/theautomationsguide`
+  5. 107 stale remote branches deleted (104 with a merged PR, plus the unmerged gong-alternatives, demio #495 and `docs/session-61-log`); only `master` and `qa-ledger` remain. Name and SHA of each: [docs/freeze-2026-12-03-deleted-branches.txt](freeze-2026-12-03-deleted-branches.txt). Revert one: `gh api -X POST repos/homegrowngrowthco/theautomationsguide/git/refs -f ref=refs/heads/<name> -f sha=<sha>`
+  6. Dependabot alert 67 (fast-xml-parser, low) dismissed as tolerable_risk (static build, no user XML). Revert: `gh api -X PATCH repos/homegrowngrowthco/theautomationsguide/dependabot/alerts/67 -f state=open`
+- **Kept on purpose:** n8n PostHog Liveness Monitor (TAG) `vooFcTsWtyOok7Ps` (daily 14:00 UTC, Slack only on zero pageviews: the only alarm if tracking breaks before the March read) and its Error Trigger (TAG) `FTIVt7L1ZXleNUf6`; Actions `PR gates` and `QA and auto-fix content PRs` (required checks on master; QA skips non-content branches, so no Anthropic spend); `seo-freshness` (Mon 13:00 UTC GSC sitemap check; it may false-alarm on a frozen sitemap, disable then); repo secrets (until March); Beehiiv (Free plan, site embed), Netlify (shared Pro team), GSC, PostHog 408442.
+- **Not changed:** inactive n8n Topic Suggestor (TAG) `vfEeiQg3TsPlD24J` and PR + Backlink Monitor `tJrq6diBgz3LElLI` stay inactive, not archived (the n8n MCP can only delete; archiving is an optional UI click). The `TEST ONLY corpus overflow` workflow 407072050 lists active but its file is not on master (ghost, cannot fire).
+- **Domain:** theautomationsguide.com (Namecheap) EXPIRES 2027-01-05, 58 days before the March read. Ian chose to renew: auto-renew ON is his click, with the Anthropic key last-used check, the n8n plan check and the Google Workspace alias check, in the `[tag]` freeze cleanup needs-ian issue on claude-projects-ops.
+- **Restart list:** the ops due-list entry `tag-freeze-90-day-read-0303` now holds every restart command (op #1831's and the ones above). Its step 0 is: confirm PostHog 408442 still records TAG pageviews.
+- **Ops records (claude-projects-ops, same op):** the dated ask `tag-geo-rerun-1204` closed before it opens; the 12-17 n8n key rotation entry no longer asks Ian to replace the TAG `N8N_API_KEY` secret (only the disabled watchdog reads it); runbook TAG entries added; STATUS marks the Scoreboard off; the ops TODO row for a TAG visuals lint dropped. No ops check expects TAG activity (health digest ignores disabled workflows; the HGC n8n alert skips inactive workflows). `PROMPT-tag-next-session-2026-10-02.md` now says frozen, nothing to do until the March read.
+- **Revert of this PR:** `git revert` its squash commit (docs only).
 
 ## Op #1831 (2026-12-03): site frozen (Ian's ruling on whether to keep TAG going)
 

@@ -1,40 +1,47 @@
-Work each numbered section in its own subagent (general-purpose, Opus for writes, Sonnet for reads). The top-level session only dispatches, reads the section's 10-line report, and logs. Never let the top-level context pass 200k; if it does, /compact before the next section.
+# TAG is frozen: nothing to do until the 2027-03-03 read
 
-# Next session (TAG): freeze cleanup, turn off or cut what a frozen site does not need
+(File name is historical; it is rewritten in place each session. Content last rewritten 2026-12-03, op #1833.)
 
-(File name is historical; it is rewritten in place each session. Content last rewritten 2026-12-03, op #1831.)
+Do not open a TAG session from this file. TAG (theautomationsguide.com) was frozen on 2026-12-03 (op #1831, Ian's ruling) and cleaned up the same day (op #1833). No session works TAG unless Ian asks. The next TAG work is the 90-day read, ops due-list entry `tag-freeze-90-day-read-0303` (not before 2027-03-03, `/conduct` works it from the ops root); its body in `ops-audit/dated-issues.json` is the source of truth for the steps and the restart list. Background: TAG `CLAUDE.md` (frozen banner) and the op #1831 and op #1833 entries at the top of `docs/SESSION_LOG.md`.
 
-Open this session in the ops root (`C:\Users\Ian\OneDrive\Documents\claude_projects`), not in the TAG repo, so `log-op.mjs`, `gh-app.mjs`, the runbook and memory are at hand. TAG edits go through a worktree of `C:\Users\Ian\code\theautomationsguide` and a PR with `gh pr merge --auto --squash` (TAG gotcha 6).
+## What is off
 
-## Context
+- n8n (HGC instance): Blog Post Engine (TAG v3) `sjZADhZGIuz9tZHK`, Daily Briefing (TAG) `HbCayxHdzdYdfvfP`, Notion Publish Status (TAG) `LKKVtHqiD6cyxBWc`, Monday Scoreboard `dxOpkHKeWnilrRmv`.
+- GitHub repo webhook 622190485 (pull_request to n8n `/webhook/tag-pr-merged`).
+- Cloud routines `trig_01KVAmk2g9KEerLehzufnag6` (queue top-up) and `trig_01Pg3Ga6j4BJG19MKhCBJ7zc` (weekly unattended check): `enabled: false`.
+- Actions `topic-backlog.yml`, `auto-merge-content.yml`, `n8n-watchdog.yml`, `handle-tool-reply.yml`: disabled.
+- 107 stale branches deleted (names and SHAs in `docs/freeze-2026-12-03-deleted-branches.txt`); Dependabot alert 67 dismissed.
 
-Ian froze theautomationsguide on 2026-12-03 (op #1831) after 265 posts earned 5 or 6 human affiliate clicks since 10/02 and no recorded commission. Already off and verified: n8n `Blog Post Engine — TAG (v3)` sjZADhZGIuz9tZHK and `Daily Briefing — TAG` HbCayxHdzdYdfvfP; routines trig_01KVAmk2g9KEerLehzufnag6 (top-up) and trig_01Pg3Ga6j4BJG19MKhCBJ7zc (weekly check); Actions `topic-backlog.yml`, `auto-merge-content.yml`, `n8n-watchdog.yml`. Closed: ops #133, ops #315, content PR #495. The site and domain stay live as a static site. The 90-day read is due-list entry `tag-freeze-90-day-read-0303` (2027-03-03); do not do it early. Read first: TAG `CLAUDE.md` (frozen banner) and the op #1831 entry at the top of TAG `docs/SESSION_LOG.md`.
+## What stays on, and why
 
-Goal of this session: nothing TAG-related runs, pays or pings unless it protects the live static site or the March read. Anything kept is kept for a stated reason.
+- n8n PostHog Liveness Monitor (TAG) `vooFcTsWtyOok7Ps` (daily 14:00 UTC, Slack only on zero pageviews) and its Error Trigger (TAG) `FTIVt7L1ZXleNUf6`: the only alarm if tracking breaks before the March read.
+- Actions `PR gates` and `QA and auto-fix content PRs`: required checks on master; QA skips non-content branches, so it spends nothing.
+- Action `seo-freshness` (Mon 13:00 UTC): weekly sitemap check; if it false-alarms on the frozen sitemap, disable it.
+- Site on Netlify, the domain (expires 2027-01-05; Ian chose to renew it), Beehiiv embed, GSC, PostHog 408442, repo secrets.
 
-## 1. Inventory (read only, Sonnet subagent)
+## Restart commands (only on Ian's go at the March read; each is a live change)
 
-Build one table, row per item: what it is, what it does now, cost per month if any, still needed while frozen (yes/no and why), recommendation (turn off / delete / keep / Ian's click), exact revert. Read live state now; do not copy this list's claims. Start from these known items and add anything else found:
+```
+# n8n (HGC): activate each workflow id (n8n toggle or MCP activateWorkflow)
+#   sjZADhZGIuz9tZHK  Blog Post Engine (TAG v3)
+#   HbCayxHdzdYdfvfP  Daily Briefing (TAG)
+#   LKKVtHqiD6cyxBWc  Notion Publish Status (TAG)
+#   dxOpkHKeWnilrRmv  Monday Scoreboard (only if Ian wants its Slack post back)
+gh api -X PATCH repos/homegrowngrowthco/theautomationsguide/hooks/622190485 -F active=true
+gh workflow enable topic-backlog.yml -R homegrowngrowthco/theautomationsguide
+gh workflow enable auto-merge-content.yml -R homegrowngrowthco/theautomationsguide
+gh workflow enable n8n-watchdog.yml -R homegrowngrowthco/theautomationsguide
+gh workflow enable handle-tool-reply.yml -R homegrowngrowthco/theautomationsguide
+# RemoteTrigger update {"enabled": true} on trig_01KVAmk2g9KEerLehzufnag6 and trig_01Pg3Ga6j4BJG19MKhCBJ7zc (top-level session)
+# Before n8n-watchdog runs: check the repo secret N8N_API_KEY answers 200 (status code only); the ops entry hgc-n8n-key-renew-1217 skips it, so it may hold a key that expired 2026-12-31.
+# One branch back (name and sha from docs/freeze-2026-12-03-deleted-branches.txt):
+gh api -X POST repos/homegrowngrowthco/theautomationsguide/git/refs -f ref=refs/heads/<name> -f sha=<sha>
+# Dependabot alert 67 back open:
+gh api -X PATCH repos/homegrowngrowthco/theautomationsguide/dependabot/alerts/67 -f state=open
+```
 
-- **n8n, HGC instance:** `Error Trigger — TAG` FTIVt7L1ZXleNUf6, `Notion Publish Status — TAG` LKKVtHqiD6cyxBWc, `PostHog Liveness Monitor — TAG` vooFcTsWtyOok7Ps (kept on 12/03 to protect the March data; re-judge), `Monday Scoreboard — revenue-true metrics` dxOpkHKeWnilrRmv (it queries PostHog clicks; find out whether it reports only TAG, in which case it posts zeros every Monday). Also: inactive TAG workflows that could be archived, and n8n credentials used only by TAG (names only). Is the n8n Cloud plan shared with HGC (does turning TAG off lower the bill)?
-- **GitHub Actions still active:** `Register tool from PR comment reply`, `QA and auto-fix content PRs`, `PR gates`, `seo-freshness` (kept on 12/03: weekly sitemap check), `TEST ONLY corpus overflow on 26.04` (`zz-test-overflow-corpus.yml`, one run, op #1498 leftover: likely delete). Note which ones spend money (Anthropic vision calls in QA).
-- **Repo secrets (names only, never values):** ANTHROPIC_API_KEY, GSC_TOKEN_JSON, N8N_API_KEY, NOTION_TOKEN, OPS_ISSUES_PAT, SLACK_WEBHOOK_URL. For each: which still-active workflow uses it. If the Anthropic key is TAG-only, revoking it in the console is Ian's click and removes any chance of spend.
-- **Repo hygiene:** open PRs and stale branches; Dependabot alerts (the 12/03 push reported alert 67); whether `auto-register` or any bot can still open PRs.
-- **Outside services:** Beehiiv TAG publication (plan and whether it is paid; the site embed stays), Netlify plan and build minutes, domain registrar and renewal date (read DNS and WHOIS; report the date), the Google Workspace email alias on the domain (cost?), Notion Content Calendar and Content Drafts (Social) DBs (9 Queued rows left as is), PartnerStack and direct affiliate programs (approved links stay; pending applications can lapse), Leadpages htmlpub link and Leadfeeder (from the old TODO), Google Search Console property (keep: the March read needs it), PostHog 408442 (shared with FlyrAI: keep).
-- **Ops side:** `ops-audit/RUNBOOK-scheduled-jobs.md` has no TAG section (add one: what is off, what stays, reverts); `node .claude/conductor-pause.mjs --list` TAG rows; whether the health digest, the inbox hook or any watch in `ops-audit/watches.json` will now fail or alarm because TAG jobs are off; Notion Project Tasks rows for TAG after todo-sync; memory files that tell a session to do TAG work (list them; the MEMORY.md index line already says FROZEN).
+## What the March read does
 
-## 2. Ask Ian once
-
-One AskUserQuestion batch (up to 4 questions, recommended option first): the turn-off and delete set from the table, and any money decision. Free, reversible, no-live-system items go under "Decided for you". Outside-account clicks (Anthropic key, Beehiiv plan, registrar auto-renew, n8n plan) are Ian's: put those, with exact click paths, in ONE needs-ian issue `[tag] freeze cleanup: N clicks` (`follow-up: none`), paste the steps in chat too.
-
-## 3. Apply what Ian approved (Opus subagent for code; n8n and routine changes in the top-level session)
-
-Each change: state before, the change, a fresh read after, and its revert line. Repo changes (delete the TEST ONLY workflow, any workflow `if:` guards) go in one TAG PR with auto-merge. A permission refusal is asked to Ian at once with the exact call; never routed around.
-
-## 4. Make sure frozen stays frozen
-
-Confirm nothing alarms because TAG is off (digest, inbox, watches). If any check expects TAG activity, change that check, not the freeze. Confirm the 90-day due-list entry still lists every restart command, adding any new ones from section 3.
-
-## 5. Record and close
-
-TAG `docs/SESSION_LOG.md` entry (what was turned off, kept and why, reverts), TAG CLAUDE.md banner if the off list changed, runbook TAG section, `node .claude/log-op.mjs --op N ...`, all pushed. Then rewrite this file in place as "frozen, nothing to do until the 2027-03-03 read" and paste the closing summary.
+0. Confirm PostHog 408442 still records TAG pageviews (any `$pageview` on theautomationsguide.com in the last 7 days). If none since some date, tracking broke: say so to Ian and read the numbers only up to that date.
+1. Then the read per the due-list entry: Search Console last 28 days against the 28 days to 2026-12-03 (US rows, MoltSets pages split out); PostHog human Google landings and human affiliate clicks since 2026-12-03; any commission Ian reports.
+2. One question to Ian with the numbers and the domain's renewal date: stay frozen, restart narrowed, fold into HGC, or retire. Then close the entry with `node .claude/due-list.mjs close tag-freeze-90-day-read-0303 --op N`.
