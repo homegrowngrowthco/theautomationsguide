@@ -8,7 +8,17 @@ Entries below Session 65 use the older long-form format and include the pre-clea
 
 ---
 
-Last updated 2026-11-29 (op #1790).
+Last updated 2026-12-03 (Session 125, no op number).
+
+## Session 125 (2026-12-03): weekly unattended cloud routine run, read-only checks (Sonnet 5.5, no op number)
+
+- **"TAG unattended check (weekly, Thu 13:00Z)"** ran from a fresh clone with the connectors only. No op number; the next attended session logs it. Read only: nothing written to Notion, n8n, Beehiiv or PostHog. One ops issue opened: [ops #315](https://github.com/homegrowngrowthco/claude-projects-ops/issues/315) (PR #495 stuck).
+- **Engine PRs (window 11/26 14:10Z to now):** 7 `content/` PRs. #496, #497, #500, #502, #503 merged 1 to 3 min after opening; #501 (JustCall) sat about 23 h and merged on the 12/02 12:10Z sweep (github-actions). **#495 (ActiveCampaign to Demio) is still open after 6 days**: 2 commits, the second an `[auto-register]` push (3214487) whose head has only Netlify checks, no `qa`, no `pr-gates`; its qa and PR gates runs are `action_required` stubs, the 47ae2d0 runs `failure`. It is the proof case and it failed. `merged_by` not read for the 2-minute merges.
+- **Builder runs:** Sun 11/29 (run 41, schedule, success, 15:24Z) 60 clusters, 9 near-win, 1 hub fix; "Proposed 30 -> kept 7"; MoltSets Valuation 69, Attio vs folk vs Salesflare 53, Pipedrive Campaigns 49, Aircall vs Nooks 45, JustCall routing 36, Vector pricing 28, 11x review 16; "Staged 7/7". Thu 12/03 (run 42, schedule, success, 06:53Z, on time) 60 clusters, 9 near-win, 2 hub fixes; "Proposed 31 -> kept 10, 2 repeated a fed-back title"; Apollo vs Cognism vs Clay 63, then 18 x6 (Saleshandy, Mailshake, Tl;dv, Warmforge pricing, Fillout vs Chili Piper, Circleback vs Avoma), 17, 9, 3; "Staged 10/10". Both queue audits: 0 collisions, 0 advisories, 0 Skipped, so no stage-then-Skipped.
+- **New posts (6 added, 0 hard each):** warnings only: titles over 60 chars (all six), unlinked live-program mentions (Apollo in JustCall, Smartlead in Vector). No testing-claim or observation-with-a-figure warning.
+- **Queue:** 265 Published, 9 Queued, 1 In Review (#495), 46 Suggested, 262 Skipped. Queued: Prospeo, Fillout, Aloware review, Lindy, Cognism, Instantly, Aloware pricing, Dripify, Gumloop pricing (8 Low, 1 Medium). At 1 a day from 12/04 the last publishes 12/12; the Sun 12/06 and Wed 12/09 top-ups land first.
+- **source_path metric (PostHog 408442 confirmed):** 957 `affiliate_click` since 10/02 01:21Z (902 `source_via=none`, 46 `last_page`, 9 `click`). Dropped: 902 none; 41 `last_page` paths with no trailing slash; the rest as in S124. Strict human: 0 (no click carries `$session_id` or `$browser`). Pageview-join human: 5 as of 11/26 plus this week's two clicks: 12/02 MoltSets `choose-if` (last pageleave 130 s earlier, no join, dropped) and 12/03 Clay `inline` (pageleave 0.04 s earlier, pageview 66 s earlier, so counts only if a pageleave joins, as for 11/16 Smartlead): 5 or 6. All have a non-empty path, all after the deploy; before it 0. Rule choice stays Ian's (ops #8).
+- **Dated reads:** topic-score metric (12/10) and engine-cadence read (about 12/15) not yet due; conversion audit still open in TODO. **Revert:** docs only; close this PR.
 
 ## Op #1790 (2026-11-29): RevOps Stack Audit offer wired in (audit R8, ops #63)
 
