@@ -2,6 +2,8 @@ Work each numbered section in its own subagent (general-purpose, Opus for writes
 
 # Next session (TAG): read the supply fix and the stricter top-up
 
+> **Superseded 2026-12-03 (op #1831): the site is FROZEN.** Do not run this prompt. See CLAUDE.md and the op #1831 entry in docs/SESSION_LOG.md.
+
 (File name is historical; it is rewritten in place each session. Content last rewritten 2026-11-04 at the end of Session 119, op #1501.)
 
 Start inside `theautomationsguide/`. State which model you are running as. `git pull --ff-only` on `master`, then `git worktree prune -v` (never remove a worktree another session owns; the `md-tier-1358` "Permission denied" line on git commands is OneDrive noise). `TODO.md` is the task list, this file is the order of work.
